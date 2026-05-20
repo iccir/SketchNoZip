@@ -1,0 +1,35 @@
+{
+    "name": "SketchNoZip",
+    "description": "Enables Sketch to read and write non-zipped documents.",
+    "author": "Ricci Adams",
+    "authorEmail": "git@ricciadams.com",
+    "version": "1.0",
+    "identifier": "com.iccir.SketchNoZip",
+    "homepage": "https://www.github.com/iccir/SketchNoZip",
+    "compatibleVersion": "2025.2",
+    "maxCompatibleVersion": "2025.2",
+    "disableCocoaScriptPreprocessor": true,
+
+    "commands": [
+        {
+            "script" : "plugin.js",
+            "handler" : "ChangeDocumentFormat",
+            "shortcut" : "",
+            "name" : "Change document format…",
+            "identifier" : "ChangeDocumentFormat"
+        },
+        {
+            "name": "Startup",
+            "identifier": "StartupHandler",
+            "script": "plugin.js",
+            "handlers": {
+                "actions": { "Startup": "HandleStartup" }
+            }
+        }
+    ],
+
+    "menu": {
+        "items" : [ "ChangeDocumentFormat" ],
+        "title" : "NoZip"
+    }
+}
