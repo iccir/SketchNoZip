@@ -24,7 +24,7 @@ set_status ()
 {
     THE_TIME=$(date +"%I:%M:%S %p")
     
-    echo "# $FULL_PRODUCT_NAME"   > "${STATUS_MD}"
+    echo "# $PRODUCT_NAME"   > "${STATUS_MD}"
     echo                    >> "${STATUS_MD}"
     echo "\`$THE_TIME\`"    >> "${STATUS_MD}"
     echo "$1"               >> "${STATUS_MD}"
