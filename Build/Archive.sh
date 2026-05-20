@@ -111,7 +111,9 @@ if [[ "${SUBMIT_STATUS}" =~ "Accepted" ]] ; then
 
     set_status "Done!"
 
-    zip --symlinks -r "$RELEASE_DIR/SketchNoZip.zip" "$PLUGIN_FILE"
+    pushd "$(dirname "$PLUGIN_FILE")" > /dev/null
+    zip --symlinks -r "$RELEASE_DIR/SketchNoZip.zip" "$(basename "$PLUGIN_FILE")"
+    popd > /dev/null
     
     open -a "Finder" "$RELEASE_DIR"
 
